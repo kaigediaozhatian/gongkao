@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="湖北公考宝典">
+<meta name="theme-color" content="#1b3a6b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>湖北公考宝典 · 行测真题 + 申论真题</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand" id="brandHome">
+      <span class="logo">公</span>
+      <div><strong>湖北公考宝典</strong><small>2007—2026 历年真题</small></div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnSearch" title="搜索题目">🔍</button>
+      <button class="icon-btn" id="btnTheme" title="切换深色模式">🌙</button>
+      <button class="icon-btn" id="btnSettings" title="设置">⚙️</button>
+    </div>
+  </header>
+
+  <main id="main" class="main"></main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-nav="home" class="active"><span>🏠</span>首页</button>
+    <button data-nav="practice"><span>📝</span>刷题</button>
+    <button data-nav="shenlun"><span>📖</span>申论</button>
+    <button data-nav="wrong"><span>📕</span>错题</button>
+    <button data-nav="stats"><span>📊</span>统计</button>
+  </nav>
+
+  <div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box"><div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.protocol==='http:')){
+  navigator.serviceWorker.register('./sw.js').then(function(){
+    // 预缓存全部图形题图片，保证离线也能看题图
+    if(window.caches && window.EXAM_BANK){
+      var imgs = window.EXAM_BANK.xingce.filter(function(q){return q.im;}).map(function(q){return './' + q.im;});
+      caches.open('hb-gk-baodian-v3').then(function(c){ return c.addAll(imgs); }).catch(function(){});
+    }
+  }).catch(function(){});
+}
+</script>
+</body>
+</html>
